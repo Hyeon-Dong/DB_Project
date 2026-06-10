@@ -1,0 +1,17 @@
+version: "3.9"
+services:
+  postgres:
+   image: postgres:16
+   container_name: pg-lab
+   environment:
+     POSTGRES_USER: dweb
+     POSTGRES_PASSWORD: 1234
+     POSTGRES_DB: dweb_db
+   ports:
+     - "5432:5432"
+   volumes:
+     - pgdata:/var/lib/postgresql/data
+     - ./init:/docker-entrypoint-initdb.d
+   restart: unless-stopped
+volumes:
+  pgdata:

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+results/
+.env
+.env.local
+.env.*
+
+npm-debug.log*
+
+.vscode/
